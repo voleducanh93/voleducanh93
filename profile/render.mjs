@@ -255,10 +255,16 @@ function footer(c) {
 // ---- write ----
 await fs.rm('profile/cards', { recursive: true, force: true });
 await fs.mkdir('profile/cards', { recursive: true });
+// A version tag from the file contents, so a changed card gets a new URL and no cache can show the old one.
+const versions = {};
 async function save(name, fn) {
-  for (const [mode, c] of Object.entries(THEMES)) await fs.writeFile(`profile/cards/${name}-${mode}.svg`, await fn(c, mode === 'dark'));
+  for (const [mode, c] of Object.entries(THEMES)) {
+    const svg = await fn(c, mode === 'dark');
+    versions[`${name}-${mode}`] = crypto.createHash('sha1').update(svg).digest('hex').slice(0, 8);
+    await fs.writeFile(`profile/cards/${name}-${mode}.svg`, svg);
+  }
 }
-const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
+const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=${versions[`${name}-dark`]}"><img src="profile/cards/${name}-light.svg?v=${versions[`${name}-light`]}" width="${width}" alt="${esc(alt)}"></picture>`;
 const a = (url, inner) => `<a href="${esc(url)}">${inner}</a>`;
 const rows = [];
 await save('header', header); rows.push(pic('header', `${cfg.name}, ${cfg.role}`, '100%'));
@@ -280,6 +286,6 @@ rows.push(buttons.join(' '));
 await save('footer', footer); rows.push(pic('footer', 'git push origin main: Everything up-to-date', '100%'));
 await fs.writeFile('README.md', rows.map(x => `<p align="center">${x}</p>`).join('\n') + '\n');
 
-const page = mode => `<div style="background:${mode === 'dark' ? '#0d1117' : '#fff'};padding:24px"><div style="max-width:846px;margin:auto">${rows.map(x => `<p align="center">${x.replace(/<source[^>]*>/g, '').replace(/-light\.svg/g, `-${mode}.svg`)}</p>`).join('')}</div></div>`;
+const page = mode => `<div style="background:${mode === 'dark' ? '#0d1117' : '#fff'};padding:24px"><div style="max-width:846px;margin:auto">${rows.map(x => `<p align="center">${x.replace(/<source[^>]*>/g, '').replace(/-light\.svg\?v=\w+/g, `-${mode}.svg`)}</p>`).join('')}</div></div>`;
 await fs.writeFile('preview.html', `<!doctype html><meta charset="utf-8"><title>Preview</title><body style="margin:0">${page('dark')}${page('light')}`);
 console.log(`Rendered ${sample ? 'with sample data' : 'with GitHub data'}`);
