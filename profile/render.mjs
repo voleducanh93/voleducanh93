@@ -74,25 +74,6 @@ async function card(w, h, c, body, { label = false } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="J,V,monospace"><style>${faces}${CSS}</style><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="18" fill="${c.card}" stroke="${c.border}" stroke-width="2"/>${body}</svg>`;
 }
 
-// ---- photo ----
-const { crop, mask, file } = cfg.photo;
-const meta = await sharp(file).rotate().toBuffer({ resolveWithObject: true });
-const box = { left: crop.left, top: crop.top, width: crop.size, height: crop.size };
-const face = await sharp(meta.data).extract(box).greyscale().sharpen({ sigma: 5, m1: 2, m2: 2 }).toBuffer();
-const lum = await sharp(face).resize(40, 40).extractChannel(0).raw().toBuffer();
-let alpha = null;
-if (mask?.length) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${meta.info.width}" height="${meta.info.height}"><rect width="100%" height="100%" fill="#000"/><polygon points="${mask.join(' ')}" fill="#fff"/></svg>`;
-  const full = await sharp(Buffer.from(svg)).png().toBuffer();
-  alpha = await sharp(full).extract(box).resize(40, 40).extractChannel(0).raw().toBuffer();
-}
-const inside = i => !alpha || alpha[i] > 200;
-// Even out side lighting: brighten the shaded half a little, dim the lit half.
-for (let i = 0; i < lum.length; i++) lum[i] = Math.max(0, Math.min(255, lum[i] + (i % 40 - 19.5) * (cfg.photo.balance ?? 0)));
-const sorted = [...lum].filter((_, i) => inside(i)).sort((a, b) => a - b);
-const lo = sorted[Math.floor(sorted.length * .02)], hi = sorted[Math.floor(sorted.length * .98)];
-const tone = v => Math.max(0, Math.min(1, (v - lo) / (hi - lo))) ** 1.05;
-
 // ---- pixel font 5x7 ----
 const GLYPHS = {
  A:'01110 10001 10001 11111 10001 10001 10001',B:'11110 10001 10001 11110 10001 10001 11110',C:'01110 10001 10000 10000 10000 10001 01110',
@@ -105,18 +86,13 @@ const GLYPHS = {
  V:'10001 10001 10001 10001 10001 01010 00100',W:'10001 10001 10001 10101 10101 10101 01010',X:'10001 10001 01010 00100 01010 10001 10001',
  Y:'10001 10001 01010 00100 00100 00100 00100',Z:'11111 00001 00010 00100 01000 10000 11111',' ':'000 000 000 000 000 000 000' };
 
-function header(c, dark) {
+// The name is centred across the whole card (no portrait).
+function header(c) {
   let b = '';
-  for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
-    const i = y * 40 + x;
-    let fill = c.sq[0];
-    if (inside(i)) fill = c.face[Math.round((dark ? tone(lum[i]) : 1 - tone(lum[i])) * 6)];
-    b += r(30 + x * 9, 30 + y * 9, 8, 8, fill, anim('pop', (x + y) * .012));
-  }
   const letters = [...cfg.name.toUpperCase()].map(ch => (GLYPHS[ch] ?? GLYPHS[' ']).split(' '));
   const cols = letters.reduce((a, g) => a + g[0].length + 1, -1);
-  const gcols = cols + 2, step = Math.min(20, Math.floor(810 / gcols)), size = step - 3;
-  const x0 = 430 + (820 - gcols * step) / 2, y0 = 60;
+  const gcols = cols + 2, step = Math.min(28, Math.floor(1180 / gcols)), size = step - 3;
+  const x0 = (1280 - gcols * step) / 2, y0 = 40;
   const on = new Set();
   let cx = 1;
   for (const g of letters) {
@@ -129,8 +105,8 @@ function header(c, dark) {
     if (on.has(`${x},${y}`)) b += r(x0 + x * step, y0 + y * step, size, size, c.sq[3], anim('pop', .4 + x * .03));
   }
   const ty = y0 + 9 * step + 55;
-  b += t(840, ty, cfg.role, 26, c.text, 'text-anchor="middle"') + t(840, ty + 40, cfg.location, 20, c.sub, 'text-anchor="middle"');
-  return card(1280, 420, c, b);
+  b += t(640, ty, cfg.role, 26, c.text, 'text-anchor="middle"') + t(640, ty + 40, cfg.location, 20, c.sub, 'text-anchor="middle"');
+  return card(1280, ty + 74, c, b);
 }
 
 function about(c) {
