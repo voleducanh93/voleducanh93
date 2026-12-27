@@ -1,40 +1,7 @@
-# 👋 Hello!
-
-I am a Software Engineering student with a strong foundation in backend development and a keen interest in frontend technologies.
-
-## About Me
-
-I am passionate about coding and constantly exploring new technologies to enhance my skill set. My primary focus is on backend development, where I have gained significant experience working with Java and Spring Boot. I also enjoy working with C# and .NET for building desktop applications. Although my expertise lies in backend development, I am enthusiastic about learning and improving my frontend skills, particularly with modern libraries and frameworks like ReactJS.
-
-## 🛠️ Technical Skills
-
-### Languages
-- **Java**: Proficient with Spring Boot framework for building robust applications.
-- **C#**: Skilled in both .NET for backend API development and WPF for crafting intuitive and visually appealing desktop applications. A well-rounded developer capable of delivering powerful solutions across platforms.
-
-### Databases
-- **SQL Server**: Skilled in database design, querying, and optimization.
-
-### Frontend
-- **HTML, CSS, JavaScript**: Basic proficiency, currently enhancing my skills in modern libraries and frameworks like ReactJS.
-
-
-## 🌐 Socials
-
-[![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?logo=Facebook&logoColor=white)](https://facebook.com/voleducanh10) 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/vo-anh-0195b9283)
-
-## 📊 GitHub Stats
-
-![Anh's GitHub Stats](https://github-readme-stats.vercel.app/api?username=voleducanh93&theme=radical&hide_border=false&include_all_commits=false&count_private=false)<br/>
-![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=voleducanh93&theme=radical&hide_border=false)<br/>
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=voleducanh93&theme=radical&hide_border=false&include_all_commits=false&count_private=false&layout=compact)
-
----
-
-[![](https://visitcount.itsvg.in/api?id=voleducanh93&icon=0&color=0)](https://visitcount.itsvg.in)
-
-## 📬 Contact Me
-
-- **Email**: voleducanh93@gmail.com
-
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="DUC ANH, Software Engineering student · Backend developer"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="About: building backends with Java and Spring Boot; learning modern frontend with ReactJS; crafting desktop apps with C# and WPF; studying Software Engineering"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Java, Spring Boot, C#, .NET, WPF, SQL Server, HTML, CSS, JavaScript, React"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="GitHub statistics"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages used"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt="Contribution streak"></picture></p>
+<p align="center"><a href="https://facebook.com/voleducanh10"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-0-dark.svg"><img src="profile/cards/link-0-light.svg" width="23%" alt="Facebook"></picture></a> <a href="https://github.com/voleducanh93"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="GitHub"></picture></a> <a href="https://linkedin.com/in/vo-anh-0195b9283"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="LinkedIn"></picture></a></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main: Everything up-to-date"></picture></p>

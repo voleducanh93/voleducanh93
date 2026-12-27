@@ -1,0 +1,26 @@
+{
+  "username": "voleducanh93",
+  "name": "DUC ANH",
+  "role": "Software Engineering student · Backend developer",
+  "location": "Vietnam",
+  "accent": "blue",
+  "photo": {
+    "file": "profile/avatar.jpg",
+    "balance": 2.4,
+    "crop": { "left": 465, "top": 335, "size": 600 },
+    "mask": [[528,520],[535,455],[580,400],[650,355],[730,338],[820,340],[900,385],[965,440],[1008,500],[985,545],[975,660],[990,690],[975,750],[950,790],[922,795],[905,860],[885,915],[890,970],[975,1000],[1050,1050],[470,1050],[545,1010],[628,970],[620,900],[590,840],[575,790],[555,780],[535,720],[533,665],[560,650],[545,575]]
+  },
+  "about": [
+    { "message": "building backends with Java and Spring Boot", "date": "today" },
+    { "message": "learning modern frontend with ReactJS", "date": "now" },
+    { "message": "crafting desktop apps with C# and WPF", "date": "" },
+    { "message": "studying Software Engineering", "date": "" }
+  ],
+  "stack": ["Java", "Spring Boot", "C#", ".NET", "WPF", "SQL Server", "HTML", "CSS", "JavaScript", "React"],
+  "projects": [],
+  "links": [
+    { "label": "Facebook", "url": "https://facebook.com/voleducanh10" },
+    { "label": "GitHub", "url": "https://github.com/voleducanh93" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/vo-anh-0195b9283" }
+  ]
+}
